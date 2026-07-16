@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="90-Day" />
+<meta name="theme-color" content="#14171C" />
+<title>90-Day Transformation</title>
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Crect width='180' height='180' rx='40' fill='%2314171C'/%3E%3Ctext x='50%25' y='54%25' font-family='Arial Black,Arial' font-size='86' font-weight='900' fill='%23FF5A36' text-anchor='middle' dominant-baseline='middle'%3E90%3C/text%3E%3C/svg%3E" />
+<link rel="manifest" href="data:application/json,%7B%22name%22%3A%2290-Day%20Transformation%22%2C%22short_name%22%3A%2290-Day%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%2314171C%22%2C%22theme_color%22%3A%22%2314171C%22%2C%22start_url%22%3A%22.%22%7D" />
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body { background: #14171C; color: #ECE8E0; font-family: Inter, sans-serif; padding: env(safe-area-inset-top) 18px calc(60px + env(safe-area-inset-bottom)); padding-top: max(28px, env(safe-area-inset-top)); }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+  input { font-family: inherit; }
+  input[type=number]::-webkit-inner-spin-button { opacity: 0.4; }
+  .eyebrow { font-family: Oswald, sans-serif; font-size: 13px; letter-spacing: .15em; color: #5C616B; text-transform: uppercase; margin-bottom: 4px; }
+  h1 { font-family: Oswald, sans-serif; font-size: 32px; font-weight: 700; letter-spacing: -.01em; }
+  .timeline { display: flex; gap: 4px; margin: 28px 0 36px; }
+  .tl-week { flex: 1; }
+  .tl-bar { height: 28px; border-radius: 3px; }
+  .tl-num { text-align: center; font-size: 10px; color: #5C616B; margin-top: 4px; font-family: 'JetBrains Mono', monospace; }
+  .card { background: #1D2128; border: 1px solid #262B33; border-radius: 10px; padding: 18px; margin-bottom: 16px; }
+  .card-h { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; color: #8A8F98; font-family: Oswald, sans-serif; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
+  .seg { display: flex; gap: 8px; margin-bottom: 12px; }
+  .seg button { flex: 1; padding: 10px 0; border-radius: 6px; border: 1px solid #2E333C; background: #1D2128; color: #8A8F98; font-family: Oswald, sans-serif; font-weight: 600; font-size: 14px; }
+  .link { display: inline-flex; align-items: center; gap: 4px; color: #5C616B; font-size: 12px; }
+  .ex-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .ex-name { flex: 1; font-size: 13px; line-height: 1.3; }
+  .ex-last { font-size: 11px; color: #5C616B; font-family: 'JetBrains Mono', monospace; white-space: nowrap; }
+  .ex-input { width: 70px; background: #262B33; border: 1px solid #2E333C; border-radius: 5px; padding: 7px 8px; color: #ECE8E0; font-family: 'JetBrains Mono', monospace; font-size: 13px; text-align: center; flex-shrink: 0; }
+  .macro-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin-bottom: 18px; }
+  .macro-grid label { font-size: 10px; color: #5C616B; text-transform: uppercase; letter-spacing: .05em; }
+  .num-input { width: 100%; margin-top: 4px; background: #262B33; border: 1px solid #2E333C; border-radius: 5px; padding: 6px 8px; color: #ECE8E0; font-family: 'JetBrains Mono', monospace; font-size: 14px; }
+  .bar-wrap { margin-bottom: 14px; }
+  .bar-top { display: flex; justify-content: space-between; font-size: 12px; color: #8A8F98; margin-bottom: 4px; }
+  .bar-top .lbl { letter-spacing: .05em; text-transform: uppercase; }
+  .bar-top .val { font-family: 'JetBrains Mono', monospace; color: #ECE8E0; }
+  .bar-top .val .tgt { color: #5C616B; }
+  .bar-track { height: 6px; background: #262B33; border-radius: 3px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 3px; transition: width .3s; }
+  .check-row { display: flex; align-items: center; gap: 10px; background: #1D2128; border: 1px solid #2E333C; border-radius: 6px; padding: 10px 12px; text-align: left; font-size: 13px; width: 100%; margin-bottom: 8px; }
+  .check-box { width: 18px; height: 18px; border-radius: 4px; border: 1px solid #5C616B; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 12px; color: #14171C; }
+  .hint { font-size: 11px; color: #5C616B; margin-top: 12px; line-height: 1.5; }
+  .stats-row { display: flex; gap: 12px; margin-bottom: 18px; }
+  .stats-row > div { flex: 1; }
+  .stats-row label { font-size: 10px; color: #5C616B; text-transform: uppercase; letter-spacing: .05em; }
+  .text-input { width: 100%; background: #262B33; border: 1px solid #2E333C; border-radius: 5px; padding: 8px 10px; color: #ECE8E0; font-size: 13px; }
+  .chart-empty { font-size: 12px; color: #5C616B; padding: 12px 0; }
+  svg text { font-family: 'JetBrains Mono', monospace; }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script>
+// ---------- Plan data ----------
+const TARGETS = { calories: 2700, protein: 180, carbs: 280, fat: 75 };
+const PHASES = [
+  { id: "muscle", name: "Muscle", weeks: [1,2,3,4], color: "#8FB36B" },
+  { id: "strength", name: "Strength", weeks: [5,6,7,8], color: "#FF5A36" },
+  { id: "fatloss", name: "Fat Loss", weeks: [9,10,11,12], color: "#E8A33D" },
+];
+const SESSIONS = {
+  muscle: {
+    A: { label: "Lower — Quad Focus", work: ["Box Jump 3x3","Leg Press 4x8-12","Bulgarian Split Squat 3x10-12/leg","Leg Extension 3x12-15","Seated Leg Curl 3x12-15","Calf Raise 4x12-15"] },
+    B: { label: "Upper — Push Focus", work: ["Bench Press 4x6-10","DB Shoulder Press 4x8-12","Incline DB Press 3x10-12","Cable Lateral Raise 5x12-20","Triceps Pushdown 3x12-15","Overhead Triceps Ext 2x12-15"] },
+    C: { label: "Lower — Hip Hinge", work: ["Broad Jump 3x3","Romanian Deadlift 4x8-10","Hip Thrust 4x10-12","Seated Leg Curl 3x12-15","Walking Lunge 3x10-12/leg","Cable Crunch 4x12-15"] },
+    D: { label: "Upper — Pull Focus", work: ["Lat Pulldown 4x8-12","Seated Cable Row 4x8-12","Lat Pullover 3x12-15","Face Pull 3x15-20","DB Curl 4x10-12","Hammer Curl 3x12-15"] },
+  },
+  strength: {
+    A: { label: "Lower — Quad Focus", work: ["Box Jump 3x3","Leg Press 4x8-12","Bulgarian Split Squat 3x10-12/leg","Leg Extension 3x12-15","Seated Leg Curl 3x12-15","Calf Raise 4x12-15"] },
+    B: { label: "Upper — Push Focus", work: ["Bench Press 4x6-10","DB Shoulder Press 4x8-12","Incline DB Press 3x10-12","Cable Lateral Raise 5x12-20","Triceps Pushdown 3x12-15","Overhead Triceps Ext 2x12-15"] },
+    C: { label: "Lower — Hip Hinge", work: ["Broad Jump 3x3","Romanian Deadlift 4x8-10","Hip Thrust 4x10-12","Seated Leg Curl 3x12-15","Walking Lunge 3x10-12/leg","Cable Crunch 4x12-15"] },
+    D: { label: "Upper — Pull Focus", work: ["Lat Pulldown 4x8-12","Seated Cable Row 4x8-12","Lat Pullover 3x12-15","Face Pull 3x15-20","DB Curl 4x10-12","Hammer Curl 3x12-15"] },
+  },
+  fatloss: {
+    A: { label: "Lower — Quad Focus", work: ["Box Jump 3x3","Leg Press 4x8-12","Bulgarian Split Squat 3x10-12/leg","Leg Extension 3x12-15","Seated Leg Curl 3x12-15","Calf Raise 4x12-15"] },
+    B: { label: "Upper — Push Focus", work: ["Bench Press 4x6-10","DB Shoulder Press 4x8-12","Incline DB Press 3x10-12","Cable Lateral Raise 5x12-20","Triceps Pushdown 3x12-15","Overhead Triceps Ext 2x12-15"] },
+    C: { label: "Lower — Hip Hinge", work: ["Broad Jump 3x3","Romanian Deadlift 4x8-10","Hip Thrust 4x10-12","Seated Leg Curl 3x12-15","Walking Lunge 3x10-12/leg","Cable Crunch 4x12-15"] },
+    D: { label: "Upper — Pull Focus", work: ["Lat Pulldown 4x8-12","Seated Cable Row 4x8-12","Lat Pullover 3x12-15","Face Pull 3x15-20","DB Curl 4x10-12","Hammer Curl 3x12-15"] },
+  },
+};
+const SUPPLEMENTS = [
+  { id: "creatine", label: "Creatine — 5g" },
+  { id: "vitD", label: "Vitamin D3 — 2-4,000 IU" },
+  { id: "omega3", label: "Omega-3 fish oil" },
+];
+const CORRECTIVES = [
+  { id: "spanish", label: "Spanish squat / wall sit — 3x30-45s" },
+  { id: "tke", label: "Terminal knee extension — 3x15" },
+  { id: "glute", label: "Glute bridge / clamshell — 3x15" },
+  { id: "stepdown", label: "Slow step-down — 3x8/leg" },
+  { id: "calf", label: "Calf raise (straight + bent) — 3x15" },
+];
+
+// ---------- Helpers ----------
+const todayKey = (d) => d.toISOString().slice(0,10);
+const dayDiff = (a,b) => Math.floor((b-a)/86400000);
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function emptyEntry(){ return { weight:"", waist:"", calories:"", protein:"", carbs:"", fat:"", sessionType:"", workoutDone:false, supplements:{creatine:false,vitD:false,omega3:false}, sprintDone:false, sprintNote:"", correctives:{spanish:false,tke:false,glute:false,stepdown:false,calf:false}, kneePain:"" }; }
+
+// ---------- State ----------
+const STORE_KEY = "ninety-day-tracker";
+let D, liftsSession = "A", expandedSession = false;
+const today = new Date();
+const tKey = todayKey(today);
+
+function load(){
+  try { const raw = localStorage.getItem(STORE_KEY); if(raw) return JSON.parse(raw); } catch(e){}
+  return { startDate: tKey, logs: {}, lifts: {} };
+}
+function save(){ try { localStorage.setItem(STORE_KEY, JSON.stringify(D)); } catch(e){} }
+function ensureEntry(){ if(!D.logs[tKey]) D.logs[tKey] = emptyEntry(); return D.logs[tKey]; }
+
+// ---------- Derived ----------
+function ctx(){
+  const start = new Date(D.startDate);
+  const daysIn = Math.max(0, dayDiff(start, today));
+  const weekNum = Math.min(12, Math.max(1, Math.floor(daysIn/7)+1));
+  const dayOfPlan = Math.min(90, daysIn+1);
+  const phase = PHASES.find(p => p.weeks.includes(weekNum)) || PHASES[2];
+  return { weekNum, dayOfPlan, phase };
+}
+const macroNum = (v) => (v==="" || v==null) ? 0 : (parseFloat(v)||0);
+
+// ---------- Render ----------
+function render(){
+  const e = ensureEntry();
+  const { weekNum, dayOfPlan, phase } = ctx();
+
+  const timeline = Array.from({length:12},(_,i)=>i+1).map(w => {
+    const p = PHASES.find(ph => ph.weeks.includes(w));
+    const filled = w <= weekNum, isNow = w === weekNum;
+    const style = `background:${filled?p.color:"#262B33"};opacity:${filled?(isNow?1:.55):1};${isNow?`border:2px solid ${p.color};`:""}`;
+    return `<div class="tl-week"><div class="tl-bar" style="${style}"></div><div class="tl-num">${w}</div></div>`;
+  }).join("");
+
+  const sessionSeg = ["A","B","C","D"].map(L => {
+    const active = e.sessionType===L && e.workoutDone;
+    const st = active ? `border-color:${phase.color};background:${phase.color}22;color:${phase.color};` : "";
+    return `<button data-act="session" data-v="${L}" style="${st}">${L}</button>`;
+  }).join("");
+
+  const sessionExpand = expandedSession ? `<div style="margin-top:12px;display:grid;gap:10px;">${
+    ["A","B","C","D"].map(L => `<div style="font-size:13px;"><div style="color:#ECE8E0;font-weight:600;margin-bottom:2px;">${L} — ${esc(SESSIONS[phase.id][L].label)}</div><div style="color:#8A8F98;line-height:1.6;">${SESSIONS[phase.id][L].work.map(esc).join(" · ")}</div></div>`).join("")
+  }</div>` : "";
+
+  const liftsSeg = ["A","B","C","D"].map(L => {
+    const active = liftsSession===L;
+    const st = active ? `border-color:${phase.color};background:${phase.color}22;color:${phase.color};` : "";
+    return `<button data-act="liftsTab" data-v="${L}" style="${st};padding:8px 0;font-size:13px;">${L}</button>`;
+  }).join("");
+
+  const liftRows = SESSIONS[phase.id][liftsSession].work.map((ex,idx) => {
+    const cur = (D.lifts||{})[`w${weekNum}-${liftsSession}-${idx}`] || "";
+    const prev = weekNum>1 ? ((D.lifts||{})[`w${weekNum-1}-${liftsSession}-${idx}`]||"") : "";
+    return `<div class="ex-row"><div class="ex-name">${esc(ex)}</div>${prev!==""?`<span class="ex-last">last: ${esc(prev)}</span>`:""}<input class="ex-input" inputmode="decimal" placeholder="kg" value="${esc(cur)}" data-lift="${idx}" /></div>`;
+  }).join("");
+
+  const macroFields = [["calories","Cal"],["protein","Protein"],["carbs","Carbs"],["fat","Fat"]].map(([k,l]) =>
+    `<div><label>${l}</label><input class="num-input" type="number" data-field="${k}" value="${esc(e[k])}" /></div>`
+  ).join("");
+
+  const bars = [["Calories","calories",TARGETS.calories,"#FF5A36"],["Protein","protein",TARGETS.protein,"#8FB36B"],["Carbs","carbs",TARGETS.carbs,"#5B9BD5"],["Fat","fat",TARGETS.fat,"#E8A33D"]].map(([lbl,k,tgt,col]) => {
+    const pct = Math.min(100, Math.round(macroNum(e[k])/tgt*100));
+    return `<div class="bar-wrap"><div class="bar-top"><span class="lbl">${lbl}</span><span class="val">${macroNum(e[k])} <span class="tgt">/ ${tgt}</span></span></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${col};"></div></div></div>`;
+  }).join("");
+
+  const supps = SUPPLEMENTS.map(s => {
+    const on = e.supplements[s.id];
+    const st = on ? `border-color:#8FB36B;color:#8FB36B;` : "";
+    const box = on ? `border-color:#8FB36B;background:#8FB36B;` : "";
+    return `<button class="check-row" data-act="supp" data-v="${s.id}" style="${st}"><span class="check-box" style="${box}">${on?"✓":""}</span>${esc(s.label)}</button>`;
+  }).join("");
+
+  const corr = CORRECTIVES.map(c => {
+    const on = e.correctives[c.id];
+    const st = on ? `border-color:#5B9BD5;color:#5B9BD5;` : "";
+    const box = on ? `border-color:#5B9BD5;background:#5B9BD5;` : "";
+    return `<button class="check-row" data-act="corr" data-v="${c.id}" style="${st}"><span class="check-box" style="${box}">${on?"✓":""}</span>${esc(c.label)}</button>`;
+  }).join("");
+
+  const sprintOn = e.sprintDone;
+  const sprintBtn = `<button class="check-row" data-act="sprint" style="${sprintOn?"border-color:#E8A33D;color:#E8A33D;":""}"><span class="check-box" style="${sprintOn?"border-color:#E8A33D;background:#E8A33D;":""}">${sprintOn?"✓":""}</span>Sprint session done (jumps + sprints)</button>`;
+
+  app.innerHTML = `
+    <div class="eyebrow">Day ${dayOfPlan} of 90</div>
+    <h1>Week ${weekNum} · <span style="color:${phase.color}">${phase.name}</span></h1>
+    <div class="timeline">${timeline}</div>
+
+    <div class="card">
+      <div class="card-h">Today's Session</div>
+      <div class="seg">${sessionSeg}</div>
+      <button class="link" data-act="toggleExpand">View exercises ${expandedSession?"▲":"▼"}</button>
+      ${sessionExpand}
+    </div>
+
+    <div class="card">
+      <div class="card-h">Lifts — Week ${weekNum}</div>
+      <div class="seg">${liftsSeg}</div>
+      <div style="font-size:12px;color:#8A8F98;margin-bottom:12px;">${esc(SESSIONS[phase.id][liftsSession].label)}</div>
+      ${liftRows}
+      <div class="hint">Logs per week so you can watch the numbers climb. "Last" shows the prior week's entry for the same lift — beat it when form allows.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-h">Power & Speed</div>
+      ${sprintBtn}
+      <input class="text-input" data-field="sprintNote" placeholder="Note — e.g. 8x40m, felt fast / box jump height" value="${esc(e.sprintNote)}" />
+    </div>
+
+    <div class="card">
+      <div class="card-h">Knee Care</div>
+      ${corr}
+      <label style="font-size:10px;color:#5C616B;text-transform:uppercase;letter-spacing:.05em;">Knee pain today (0 = none, 10 = worst)</label>
+      <input class="num-input" type="number" min="0" max="10" data-field="kneePain" value="${esc(e.kneePain)}" />
+      <div class="hint">Run these before football. A steady climb in the pain score over weeks is your cue to see a physio.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-h">Today's Nutrition</div>
+      <div style="font-size:11px;color:#5C616B;margin-bottom:12px;line-height:1.5;">Eating at a slight surplus (~2,700 kcal) to fuel muscle growth. This is your new baseline for the hypertrophy block.</div>
+      <div class="macro-grid">${macroFields}</div>
+      ${bars}
+    </div>
+
+    <div class="card">
+      <div class="card-h">Supplements</div>
+      ${supps}
+    </div>
+
+    <div class="card">
+      <div class="card-h">Body Stats</div>
+      <div class="stats-row">
+        <div><label>Weight (kg)</label><input class="num-input" style="font-size:15px;padding:8px 10px;" type="number" data-field="weight" value="${esc(e.weight)}" /></div>
+        <div><label>Waist (cm)</label><input class="num-input" style="font-size:15px;padding:8px 10px;" type="number" data-field="waist" value="${esc(e.waist)}" /></div>
+      </div>
+      ${weightChart()}
+    </div>
+  `;
+  bind();
+}
+
+function weightChart(){
+  const pts = Object.entries(D.logs).filter(([,v])=>v.weight).map(([date,v])=>({date:date.slice(5),w:parseFloat(v.weight)})).filter(p=>!isNaN(p.w)).sort((a,b)=>a.date.localeCompare(b.date));
+  if(pts.length<2) return `<div class="chart-empty">Log your weight a few times to see the trend.</div>`;
+  const W=640,H=160,pad=30;
+  const ws=pts.map(p=>p.w), min=Math.min(...ws), max=Math.max(...ws), span=(max-min)||1;
+  const x=i=>pad+(i/(pts.length-1))*(W-pad*2);
+  const y=w=>pad+(1-(w-min)/span)*(H-pad*2);
+  const line=pts.map((p,i)=>`${i?"L":"M"}${x(i).toFixed(1)},${y(p.w).toFixed(1)}`).join(" ");
+  const dots=pts.map((p,i)=>`<circle cx="${x(i).toFixed(1)}" cy="${y(p.w).toFixed(1)}" r="3" fill="#FF5A36" />`).join("");
+  const labels=pts.map((p,i)=> (i%Math.ceil(pts.length/6)===0||i===pts.length-1) ? `<text x="${x(i).toFixed(1)}" y="${H-8}" fill="#5C616B" font-size="11" text-anchor="middle">${p.date}</text>` : "").join("");
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="160" preserveAspectRatio="none" style="overflow:visible;">
+    <text x="2" y="${y(max).toFixed(1)}" fill="#5C616B" font-size="11">${max}</text>
+    <text x="2" y="${y(min).toFixed(1)}" fill="#5C616B" font-size="11">${min}</text>
+    <path d="${line}" fill="none" stroke="#FF5A36" stroke-width="2" />
+    ${dots}${labels}
+  </svg>`;
+}
+
+// ---------- Events ----------
+function bind(){
+  app.querySelectorAll("[data-act]").forEach(el => {
+    el.addEventListener("click", () => {
+      const e = ensureEntry();
+      const act = el.dataset.act, v = el.dataset.v;
+      if(act==="session"){ const on = e.sessionType===v && e.workoutDone; e.workoutDone=!on; e.sessionType=!on?v:""; }
+      else if(act==="liftsTab"){ liftsSession=v; }
+      else if(act==="toggleExpand"){ expandedSession=!expandedSession; }
+      else if(act==="supp"){ e.supplements[v]=!e.supplements[v]; }
+      else if(act==="corr"){ e.correctives[v]=!e.correctives[v]; }
+      else if(act==="sprint"){ e.sprintDone=!e.sprintDone; }
+      save(); render();
+    });
+  });
+  // text/number fields: save on input (keeps focus), re-render on change (blur) for bars/chart
+  app.querySelectorAll("[data-field]").forEach(el => {
+    el.addEventListener("input", () => { ensureEntry()[el.dataset.field]=el.value; save(); });
+    el.addEventListener("change", () => { ensureEntry()[el.dataset.field]=el.value; save(); render(); });
+  });
+  app.querySelectorAll("[data-lift]").forEach(el => {
+    const { weekNum } = ctx();
+    el.addEventListener("input", () => { D.lifts=D.lifts||{}; D.lifts[`w${weekNum}-${liftsSession}-${el.dataset.lift}`]=el.value; save(); });
+  });
+}
+
+// ---------- Boot ----------
+const app = document.getElementById("app");
+D = load();
+if(!D.lifts) D.lifts = {};
+save();
+render();
+</script>
+</body>
+</html>
